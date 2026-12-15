@@ -3,15 +3,19 @@ import math
 
 with open("story.txt", encoding="utf-8") as f:
     word = f.read()
+
+cut = int(len(word)*0.9)
+train=word[:cut]
+test=word[cut:]
 pairs = {}
 totals = {}
 N=2;
 
-for i in range(len(word)-N+1):
-    if (word[i:i+N] in pairs):
-        pairs[word[i:i+N]]+= 1
+for i in range(len(train)-N+1):
+    if (train[i:i+N] in pairs):
+        pairs[train[i:i+N]]+= 1
     else:
-        pairs[word[i:i+N]]= 1
+        pairs[train[i:i+N]]= 1
 
 #hello, [he,el,ll,lo] = [1,1,1,1]. helllo [he,el,ll,lo] = [1,1,2,1]
 
@@ -24,11 +28,11 @@ for pair in pairs:
 #now we know every letter and how many letters follow that letter (even duplicate letters)
 
 loss = 0
-for i in range(len(word)-N+1):
-    chunk = word[i:i+N]
+for i in range(len(test)-N+1):
+    chunk = test[i:i+N]
     loss += -math.log(pairs[chunk]/totals[chunk[:N-1]])
 
-loss /= len(word)-N+1
+loss /= len(test)-N+1
 
 print(loss)
    
