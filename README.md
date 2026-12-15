@@ -28,7 +28,13 @@ Loss is the average cross-entropy (lower is better) on **held-out text the model
 
 ## Sample (MLP on the 10 novels)
 
-> I could hand and other way. He was plainly as peliness, on his face in always unable, but you?
+> I could hand and other way. He was plainly as peliness, on his face in always unable, but you?"
+>
+> "No--is I had been a little as he had pun on. Mrs. Reed a promise than better willing waves as he had form ambitious right, with eive" but in hand in it in if you didn't would fear upon to journey wiforomy one, it in old Carborn; I wonder all dembrary laid is Tay half-servant windly adidule, was the box, and we to Lud ourselves. Fair who was contine?
+
+**What it learned:** nearly every word is real (*plainly, promise, ambitious, journey, ourselves*), phrases sound like 19th-century novels (*on his face, I had been a little, I wonder*), dialogue has structure (a question closes a quote, then a reply opens), and it picked up *Mrs. Reed* from *Jane Eyre*.
+
+**What it can't do yet:** hold meaning. With 10 characters of context (about two words), each phrase sounds right locally but the sentence wanders. That's the problem attention solves.
 
 ## Files
 
